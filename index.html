@@ -62,6 +62,8 @@
   .row .fav.on{ color:var(--gold); }
   .row .srch{ flex:0 0 auto; font-size:10px; color:var(--dim); border:1px solid var(--line);
     border-radius:8px; padding:4px 6px; }
+  a.ic.music{ color:var(--gold); text-decoration:none; font-size:16px; line-height:1; }
+  a.ic.music:active{ background:var(--card2); }
   .empty{ color:var(--dim); font-size:14px; text-align:center; padding:36px 12px; line-height:1.7; }
   /* player */
   #player{ position:fixed; inset-inline:0; bottom:0; z-index:40; background:#0f141a;
@@ -114,10 +116,11 @@
       <div class="p1" id="p1"></div>
       <div class="p2" id="p2"></div>
     </div>
+    <a class="pbtn ghost" id="pmusic" href="#" target="_blank" rel="noopener" title="صوت بس على يوتيوب ميوزك" aria-label="صوت بس على يوتيوب ميوزك" style="display:none;text-decoration:none">♪</a>
     <button class="pbtn ghost" id="pclose" aria-label="إغلاق">✕</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
