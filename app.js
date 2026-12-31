@@ -37,7 +37,7 @@ function ytSearch(t){ return 'https://www.youtube.com/results?search_query=' + e
 
 /* ---------- rendering ---------- */
 function renderAlbums(){
-  var h = '<div class="note">التشغيل من يوتيوب جوه الصفحة. الأغاني اللي ملقيتلهاش نسخة رسمية متأكد منها بتفتح بحث يوتيوب بدل التشغيل.</div>';
+  var h = '<div class="note">دوس ▶ تشغيل جوه الصفحة (فيديو). دوس ♪ صوت بس على يوتيوب ميوزك — بياخد نت أقل بكتير من الفيديو. الأغاني اللي ملقيتلهاش نسخة رسمية متأكد منها بتفتح بحث يوتيوب بدل التشغيل.</div>';
   h += '<div class="grid">';
   DATA.slice().sort(function(a,b){ return b.year - a.year; }).forEach(function(a){
     h += '<div class="al" data-open="'+a.id+'">'+
