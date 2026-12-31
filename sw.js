@@ -1,5 +1,5 @@
-var CACHE = 'amrdiab-v2';
-var SHELL = ['./', './index.html', './app.js', './manifest.json', './icon-512.png'];
+var CACHE = 'amrdiab-v3';
+var SHELL = ['./', './index.html', './app.js?v=2', './manifest.json', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL); }));
