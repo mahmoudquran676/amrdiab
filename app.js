@@ -145,11 +145,9 @@ function playSong(s){
       });
     }catch(e){ failBox(id); }
   };
-  if(player && player.loadVideoById){
-    try { player.loadVideoById(id); } catch(e){ player = null; loadAPI(start); }
-  } else {
-    loadAPI(start);
-  }
+  if(player && player.destroy){ try{ player.destroy(); }catch(e){} }
+  player = null;
+  loadAPI(start);
   document.querySelectorAll('.row').forEach(function(r){
     var on = r.getAttribute('data-song') === s.key;
     var ic = r.querySelector('.ic');
@@ -157,7 +155,8 @@ function playSong(s){
   });
 }
 function stopPlayer(){
-  try { if(player && player.stopVideo) player.stopVideo(); } catch(e){}
+  try { if(player && player.destroy) player.destroy(); } catch(e){}
+  player = null;
   $('#frameWrap').classList.remove('on');
   $('#frameWrap').innerHTML = '<div class="ratio"><div id="ytbox"></div></div>';
   $('#player').classList.add('hide');
