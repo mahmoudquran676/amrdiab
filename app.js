@@ -57,15 +57,21 @@ function renderAlbum(a){
   main.innerHTML = h;
   window.scrollTo(0,0);
 }
+function musicURL(t){
+  return t.yt ? 'https://music.youtube.com/watch?v='+t.yt
+              : 'https://music.youtube.com/search?q='+encodeURIComponent('عمرو دياب '+nameOf(t));
+}
 function rowHTML(t, k, idx){
   var playing = cur && cur.key === k;
   var ic = t.yt ? '<div class="ic '+(playing?'play':'')+'">'+(playing?'❚❚':'▶')+'</div>'
-                : '<div class="srch">يوتيوب</div>';
+                : '<div class="srch">بحث يوتيوب</div>';
   var sub = subOf(t);
+  var mtitle = t.yt ? 'صوت بس على يوتيوب ميوزك' : 'بحث يوتيوب ميوزك';
   return '<div class="row" data-song="'+k+'">'+
     '<div class="idx">'+idx+'</div>'+
     '<div class="tt"><div class="t1">'+esc(nameOf(t))+'</div>'+(sub?'<div class="t2">'+esc(sub)+'</div>':'')+'</div>'+
     '<div class="fav '+(FAV[k]?'on':'')+'" data-fav="'+k+'">'+(FAV[k]?'★':'☆')+'</div>'+
+    '<a class="ic music" href="'+musicURL(t)+'" target="_blank" rel="noopener" title="'+mtitle+'" aria-label="'+mtitle+'">♪</a>'+
     ic+'</div>';
 }
 function renderFav(){
@@ -126,6 +132,8 @@ function playSong(s){
   $('#player').classList.remove('hide');
   $('#p1').textContent = nameOf(s.t);
   $('#p2').textContent = s.a.ar + ' · ' + s.a.year;
+  var pm = $('#pmusic');
+  if(pm){ pm.href = musicURL(s.t); pm.style.display = 'grid'; }
   $('#frameWrap').innerHTML = '<div class="ratio"><div id="ytbox"></div></div>';
   $('#frameWrap').classList.add('on');
   var id = s.t.yt;
@@ -178,6 +186,7 @@ $('#pmeta').addEventListener('click', function(){
 
 /* ---------- events ---------- */
 document.addEventListener('click', function(ev){
+  if(ev.target.closest && ev.target.closest('a[href]')) return;
   var el = ev.target.closest ? ev.target.closest('[data-open],[data-back],[data-song],[data-fav],[data-tab]') : null;
   if(!el) return;
   if(el.hasAttribute('data-tab')){
