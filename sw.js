@@ -1,4 +1,4 @@
-var CACHE = 'amrdiab-v1';
+var CACHE = 'amrdiab-v2';
 var SHELL = ['./', './index.html', './app.js', './manifest.json', './icon-512.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
